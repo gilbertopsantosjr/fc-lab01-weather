@@ -2,6 +2,8 @@
 
 Sistema em Go que recebe um CEP, identifica a cidade e retorna o clima atual em Celsius, Fahrenheit e Kelvin.
 
+URL: https://fc-lab-01-weather-986073909697.us-central1.run.app/weather?cep=01310100
+
 ## Requisitos
 
 - Go 1.21 ou superior
@@ -110,31 +112,29 @@ gcloud auth login
 ### 2. Configurar o projeto
 
 ```bash
-gcloud config set project SEU_PROJECT_ID
+gcloud config set project fullcycle-gilberto
 ```
 
 ### 3. Construir e fazer push da imagem
 
 ```bash
 # Construir a imagem
-docker build -t gcr.io/SEU_PROJECT_ID/weather-service .
+docker build -t gcr.io/fullcycle-gilberto/fc-lab-01-weather .
 
 # Fazer push da imagem
-docker push gcr.io/SEU_PROJECT_ID/weather-service
+docker push gcr.io/fullcycle-gilberto/fc-lab-01-weather
 ```
 
 ### 4. Deploy no Cloud Run
 
 ```bash
-gcloud run deploy weather-service \
-  --image gcr.io/SEU_PROJECT_ID/weather-service \
+gcloud run deploy fc-lab-01-weather \
+  --image gcr.io/fullcycle-gilberto/fc-lab-01-weather \
   --platform managed \
   --region us-central1 \
   --allow-unauthenticated \
   --set-env-vars WEATHER_API_KEY="sua-chave-aqui"
 ```
-
-Ou usar Terraform/Cloud Build para CI/CD.
 
 ## Estrutura do Projeto
 
