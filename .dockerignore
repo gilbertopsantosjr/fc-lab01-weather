@@ -1,0 +1,9 @@
+*.md
+.git
+.gitignore
+*.log
+.env
+vendor/
+*.test
+*.out
+
